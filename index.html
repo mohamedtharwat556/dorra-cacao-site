@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دُرّة | شوكولاتة على مهل</title>
+<meta name="description" content="دُرّة: شوكولاتة فاخرة بتتعمل على مهل. خمس طبقات، أربع نكهات، وقطعة واحدة تكفي.">
+<meta name="theme-color" content="#08241f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308241f'/%3E%3Crect x='7' y='9' width='18' height='14' rx='3' fill='%23d4a24c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-mark">دُرّة</div>
+  <div class="ld-sub">Dorra · Cacao</div>
+  <div class="ld-bar"><i></i></div>
+  <div class="ld-num"><span id="ldNum">0</span>%</div>
+</div>
+<div class="curtain c-r" aria-hidden="true"></div>
+<div class="curtain c-l" aria-hidden="true"></div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+<header class="hud">
+  <a class="logo" href="#top" aria-label="دُرّة">دُرّة</a>
+  <div class="hud-step"><b id="hudNum">01</b><span> / 06</span></div>
+  <div class="hud-line"><i id="hudBar"></i></div>
+</header>
+
+<main id="top">
+
+<!-- القصة: ٤ مشاهد على مرحلة واحدة -->
+<section id="story">
+  <div class="stage">
+    <div class="bg-word" aria-hidden="true">كاكاو</div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="crumbs" id="crumbs" aria-hidden="true"></div>
+
+    <div class="object">
+      <div class="barwrap" id="barwrap">
+        <div class="tilt" id="tilt">
+          <div class="bar" id="bar">
+            <div class="face front" id="front"></div>
+            <div class="face back"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+            <div class="foil" id="foil"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stackwrap" id="stackwrap">
+        <div class="stack" id="stack">
+          <div class="slab s1" style="--i:0"></div>
+          <div class="slab s2" style="--i:1"></div>
+          <div class="slab s3" style="--i:2"></div>
+          <div class="slab s4" style="--i:3"></div>
+          <div class="slab s5" style="--i:4"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenes">
+      <article class="scene" id="sc1">
+        <p class="eyebrow">شوكولاتة مصنوعة على مهل</p>
+        <h1>الشوكولاتة اللي<br><em>بتتاكل ببطء</em></h1>
+        <p>مفيش استعجال هنا. قطعة واحدة، كاكاو متحمّص صح، وسكتة صغيرة بينك وبين اليوم.</p>
+        <span class="scroll-hint">اسحب لتحت <i></i></span>
+      </article>
+      <article class="scene" id="sc2">
+        <p class="eyebrow">٠٢ · التفاصيل</p>
+        <h2>تعالى قرّب شوية.</h2>
+        <p>كل مربع منقوش بإيد ناس عارفة بتعمل إيه. لمّا تبص عليه من قريب هتلاقي تفاصيل مبتتشافش من بعيد.</p>
+      </article>
+      <article class="scene" id="sc3">
+        <p class="eyebrow">٠٣ · من جوّه</p>
+        <h2>خمس طبقات.<br>ولا واحدة بالغلط.</h2>
+        <ol class="layers">
+          <li data-l="4"><b>١</b> شوكولاتة بالحليب، ناعمة وبتدوب</li>
+          <li data-l="3"><b>٢</b> ويفر مقرمش، رقيق</li>
+          <li data-l="2"><b>٣</b> كراميل بملح خفيف</li>
+          <li data-l="1"><b>٤</b> ويفر تاني، عشان الطرقة</li>
+          <li data-l="0"><b>٥</b> كاكاو غامق، الأساس</li>
+        </ol>
+      </article>
+      <article class="scene" id="sc4">
+        <p class="eyebrow">٠٤ · جرّب بنفسك</p>
+        <h2 id="s4h">افتح الغلاف<br>واسمع الطرقة.</h2>
+        <p id="s4p">الشوكولاتة الحقيقية بتتكسر بصوت. جرّب.</p>
+        <button class="btn" id="openBtn" type="button"><span>افتح الغلاف</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- المانيفستو: كلمة بكلمة مع السكرول -->
+<section id="manifesto">
+  <div class="mf-pin">
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#rp">دُرّة · كاكاو على مهل · دُرّة · كاكاو على مهل · </textPath></text></svg></div>
+    <p class="eyebrow">فلسفتنا</p>
+    <p class="mf-text" id="mfText">إحنا مش بنبيع شوكولاتة بسرعة. بنحمّص على نار هادية، وبنطحن ساعات طويلة، وبنطرق كل قطعة لحد ما تبقى زي ما لازم تكون. ولو سكتّ ثانية بعد أول قضمة، يبقى نجحنا.</p>
+    <div class="stats" id="stats">
+      <div><b data-to="5">0</b><span>طبقات</span></div>
+      <div><b data-to="4">0</b><span>نكهات</span></div>
+      <div><b data-to="100">0</b><span>٪ على مهل</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- النكهات: سكرول أفقي -->
+<section id="flavors">
+  <div class="fl-pin">
+    <div class="fl-head">
+      <p class="eyebrow">٠٥ · النكهات</p>
+      <h2>أربع نكهات،<br>مزاج لكل يوم.</h2>
+    </div>
+    <div class="fl-track" id="flTrack">
+      <article class="card c-coffee">
+        <div class="mini"><i></i><i></i><i></i><i></i></div>
+        <h3>قهوة وقرفة</h3>
+        <p>حرارة هادية من القرفة وقهوة محمّصة غامقة. للصبح، أو لأي وقت محتاج فيه تفوق.</p>
+        <span class="pct">كاكاو ٧٠٪</span>
+      </article>
+      <article class="card c-date">
+        <div class="mini"><i></i><i></i><i></i><i></i></div>
+        <h3>تمر وطحينة</h3>
+        <p>حلاوة التمر مع طحينة محمّصة. طعم بيفكّرك بسفرة العيلة، بس بشكل أشيك.</p>
+        <span class="pct">كاكاو ٥٥٪</span>
+      </article>
+      <article class="card c-pist">
+        <div class="mini"><i></i><i></i><i></i><i></i></div>
+        <h3>فستق وهيل</h3>
+        <p>فستق مقرمش ولمسة هيل في الآخر. النكهة الأهدى في العلبة.</p>
+        <span class="pct">كاكاو ٦٠٪</span>
+      </article>
+      <article class="card c-orange">
+        <div class="mini"><i></i><i></i><i></i><i></i></div>
+        <h3>برتقال وزعفران</h3>
+        <p>قشر برتقان مسكّر وخيط زعفران. مفاجأة صغيرة في كل قضمة.</p>
+        <span class="pct">كاكاو ٦٥٪</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div><span>كاكاو</span><span>·</span><span>دهب</span><span>·</span><span>قطعة</span><span>·</span><span>هدوء</span><span>·</span><span>كاكاو</span><span>·</span><span>دهب</span><span>·</span><span>قطعة</span><span>·</span><span>هدوء</span><span>·</span></div>
+</div>
+
+<!-- العملية -->
+<section id="process">
+  <p class="eyebrow">٠٦ · الحكاية</p>
+  <h2>من الحبّة للعلبة</h2>
+  <div class="steps">
+    <div class="step"><span class="n">١</span><h3>نحمّص</h3><p>على نار هادية لحد ما الريحة تقول إنها جاهزة، مش لحد ما التايمر يرنّ.</p></div>
+    <div class="step"><span class="n">٢</span><h3>نطحن ببطء</h3><p>ساعات طويلة في الطحن عشان الملمس يطلع حرير. مفيش اختصارات.</p></div>
+    <div class="step"><span class="n">٣</span><h3>نطرق ونغلّف</h3><p>التشكيل، النقش، والغلاف الدهبي. كل علبة بتعدّي على إيد قبل ما توصلك.</p></div>
+  </div>
+</section>
+
+<!-- الدعوة -->
+<section id="join">
+  <div class="join-in">
+    <h2>لسه مجرّبتهاش؟</h2>
+    <p>سيب إيميلك ونبلغك أول ما العلبة الأولى تخرج.</p>
+    <form id="joinForm" novalidate>
+      <label class="sr" for="em">البريد الإلكتروني</label>
+      <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="اكتب إيميلك هنا" dir="ltr" required>
+      <button class="btn" type="submit"><span>بلّغوني</span></button>
+    </form>
+    <p class="thanks" id="thanks" role="status" hidden>تمام. هنبلغك أول ما تجهز.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© دُرّة · Dorra Cacao. اسم وهوية تجريبية.</p>
+  <div class="made">
+    <span>الموقع ده من <b>بنّاء سوفت</b></span>
+    <a class="btn btn-sm" id="bsLink" href="https://www.facebook.com/profile.php?id=61577857227749" target="_blank" rel="noopener"><span>صفحتنا على فيسبوك</span></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
