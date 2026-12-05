@@ -221,6 +221,8 @@ function startPage(){
     gsap.from(s,{y:60,opacity:0,duration:.9,ease:'power3.out',delay:isDesk()?i*.12:0,scrollTrigger:{trigger:s,start:'top 88%'}});
   });
   gsap.from('#process h2,#process .eyebrow',{y:30,opacity:0,duration:.8,scrollTrigger:{trigger:'#process',start:'top 80%'},stagger:.1});
+  gsap.fromTo('#jLine',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#join',start:'top 80%',end:'top 30%',scrub:true}});
+  gsap.fromTo('#jBar',{yPercent:-40,rotate:-14},{yPercent:-60,rotate:-6,ease:'none',scrollTrigger:{trigger:'#join',start:'top bottom',end:'bottom top',scrub:true}});
   ScrollTrigger.create({trigger:'#process',start:'top 60%',onEnter:()=>setHud(6),onLeaveBack:()=>setHud(5)});
   gsap.from('.join-in > *',{y:30,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#join',start:'top 75%'}});
 
