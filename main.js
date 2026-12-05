@@ -9,6 +9,7 @@ const fmt = n=>String(n).padStart(2,'0');
 // facebook link (set by build)
 const BS = "https://www.facebook.com/profile.php?id=61577857227749";
 $('#bsLink').href = BS;
+const cta=$('#ctaLink'); if(cta) cta.href=BS;
 
 // build tiles
 const front = $('#front');
@@ -33,12 +34,14 @@ let actx;
 function snapSound(){
   try{
     actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    const n=actx.sampleRate*0.12, buf=actx.createBuffer(1,n,actx.sampleRate), d=buf.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    const src=actx.createBufferSource();src.buffer=buf;
-    const f=actx.createBiquadFilter();f.type='highpass';f.frequency.value=1400;
-    const g=actx.createGain();g.gain.value=.5;
-    src.connect(f).connect(g).connect(actx.destination);src.start();
+    const t0=actx.currentTime;
+    const mk=(dur,fc,vol,when)=>{const n=Math.floor(actx.sampleRate*dur),buf=actx.createBuffer(1,n,actx.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+      const src=actx.createBufferSource();src.buffer=buf;const f=actx.createBiquadFilter();f.type='highpass';f.frequency.value=fc;
+      const g=actx.createGain();g.gain.value=vol;src.connect(f).connect(g).connect(actx.destination);src.start(t0+when);};
+    mk(.09,2200,.55,0); mk(.14,1200,.4,.045); mk(.2,500,.18,.09);
+    const o=actx.createOscillator(),og=actx.createGain();o.type='sine';o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(55,t0+.18);
+    og.gain.setValueAtTime(.5,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.22);o.connect(og).connect(actx.destination);o.start(t0);o.stop(t0+.25);
   }catch(e){}
 }
 
@@ -125,28 +128,49 @@ function startPage(){
     if(opened)return; opened=true;
     const unit=parseFloat(getComputedStyle(bw).fontSize);
     const btn=$('#openBtn');btn.disabled=true;btn.style.opacity=.5;
+    const L=tiles.filter(x=>+x.dataset.c<2), R=tiles.filter(x=>+x.dataset.c>=2);
     const t=gsap.timeline();
     t.to(foil,{yPercent:-120,rotation:-8,autoAlpha:0,duration:.8,ease:'power3.in'})
-     .add(()=>snapSound(),'-=.05')
-     .to($$('.tile',front).filter(x=>+x.dataset.c>=2),{x:unit*.9,rotation:()=>gsap.utils.random(2,6),y:()=>gsap.utils.random(-4,6),duration:.35,ease:'back.out(3)'},'<.1')
-     .to($$('.tile',front).filter(x=>+x.dataset.c<2),{x:-unit*.9,rotation:()=>gsap.utils.random(-6,-2),duration:.35,ease:'back.out(3)'},'<')
-     .to(['.left','.right','.top','.bottom'],{opacity:0,duration:.2},'<')
-     .add(()=>burst(),'<');
-    gsap.to('#sc4',{autoAlpha:0,y:-12,duration:.3,delay:.5,onComplete:()=>{
+     .addLabel('snap','-=0.02')
+     .add(()=>{snapSound();burst();shake();},'snap')
+     .to('.glow',{scale:1.6,opacity:1,duration:.15,yoyo:true,repeat:1},'snap')
+     .to(R,{x:unit*1.1,rotation:()=>gsap.utils.random(3,8),y:()=>gsap.utils.random(-6,8),duration:.4,ease:'back.out(4)'},'snap')
+     .to(L,{x:-unit*1.1,rotation:()=>gsap.utils.random(-8,-3),y:()=>gsap.utils.random(-6,8),duration:.4,ease:'back.out(4)'},'snap')
+     .to(['.left','.right','.top','.bottom'],{opacity:0,duration:.15},'snap');
+    gsap.to('#sc4',{autoAlpha:0,y:-12,duration:.3,delay:.8,onComplete:()=>{
       $('#s4h').innerHTML='دي الطرقة.<br>صوت الشوكولاتة الحقيقية.';
       $('#s4p').textContent='كمّل سكرول وشوف النكهات.';
       btn.style.display='none';
       gsap.to('#sc4',{autoAlpha:1,y:0,duration:.4});
     }});
   });
+  function shake(){
+    gsap.fromTo('.stage',{x:0,y:0},{x:()=>gsap.utils.random(-7,7),y:()=>gsap.utils.random(-5,5),duration:.04,repeat:7,yoyo:true,ease:'none',onComplete:()=>gsap.set('.stage',{x:0,y:0})});
+  }
   function burst(){
-    const r=bw.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, st=$('.stage').getBoundingClientRect();
-    for(let i=0;i<28;i++){
+    const st=$('.stage').getBoundingClientRect(), r=bw.getBoundingClientRect();
+    const cx=r.left+r.width/2-st.left, cy=r.top+r.height/2-st.top;
+    const mob=innerWidth<900;
+    // dust clouds
+    for(let i=0;i<(mob?7:11);i++){
+      const d=document.createElement('i');d.className='dust';const s=60+Math.random()*90;
+      d.style.cssText=`width:${s}px;height:${s}px;left:${cx-s/2}px;top:${cy-s/2}px`;crumbsEl.appendChild(d);
+      gsap.fromTo(d,{scale:.3,opacity:.9},{x:gsap.utils.random(-170,170),y:gsap.utils.random(-120,90),scale:gsap.utils.random(1.6,2.8),opacity:0,duration:gsap.utils.random(1.1,1.8),ease:'power2.out',onComplete:()=>d.remove()});
+    }
+    // shards
+    for(let i=0;i<(mob?10:16);i++){
+      const d=document.createElement('i');d.className='shard';const s=10+Math.random()*22;
+      d.style.cssText=`width:${s}px;height:${s*(.8+Math.random()*.6)}px;left:${cx}px;top:${cy}px`;crumbsEl.appendChild(d);
+      const ang=Math.random()*Math.PI*2,dist=gsap.utils.random(90,300);
+      gsap.to(d,{x:Math.cos(ang)*dist,y:Math.sin(ang)*dist*.7-60,rotation:gsap.utils.random(-540,540),duration:.7,ease:'power3.out'});
+      gsap.to(d,{y:'+=320',autoAlpha:0,duration:.9,delay:.6,ease:'power2.in',onComplete:()=>d.remove()});
+    }
+    // crumbs
+    for(let i=0;i<(mob?22:34);i++){
       const d=document.createElement('i');d.className='crumb'+(i%5===0?' gd':'');
-      const s=4+Math.random()*9;d.style.cssText=`width:${s}px;height:${s}px;left:${cx-st.left}px;top:${cy-st.top}px`;
-      crumbsEl.appendChild(d);
-      gsap.to(d,{x:gsap.utils.random(-220,220),y:gsap.utils.random(-160,60),rotation:gsap.utils.random(-300,300),duration:.6,ease:'power2.out'});
-      gsap.to(d,{y:'+=260',autoAlpha:0,duration:.9,delay:.5,ease:'power2.in',onComplete:()=>d.remove()});
+      const s=3+Math.random()*8;d.style.cssText=`width:${s}px;height:${s}px;left:${cx}px;top:${cy}px`;crumbsEl.appendChild(d);
+      gsap.to(d,{x:gsap.utils.random(-260,260),y:gsap.utils.random(-200,80),rotation:gsap.utils.random(-300,300),duration:.7,ease:'power2.out'});
+      gsap.to(d,{y:'+=300',autoAlpha:0,duration:1,delay:.6,ease:'power2.in',onComplete:()=>d.remove()});
     }
   }
 
@@ -199,15 +223,6 @@ function startPage(){
   gsap.from('#process h2,#process .eyebrow',{y:30,opacity:0,duration:.8,scrollTrigger:{trigger:'#process',start:'top 80%'},stagger:.1});
   ScrollTrigger.create({trigger:'#process',start:'top 60%',onEnter:()=>setHud(6),onLeaveBack:()=>setHud(5)});
   gsap.from('.join-in > *',{y:30,opacity:0,duration:.8,stagger:.12,scrollTrigger:{trigger:'#join',start:'top 75%'}});
-
-  // join form (demo: stays in the browser)
-  const form=$('#joinForm');
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const em=$('#em');
-    if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){em.focus();em.style.borderColor='#e8b4a0';return;}
-    form.hidden=true;$('#thanks').hidden=false;gsap.from('#thanks',{y:12,opacity:0,duration:.5});
-  });
 
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
