@@ -34,7 +34,7 @@ body:not(.is-loading) .curtain.done{display:none}
 body.is-loading .curtain.show,.curtain.show{visibility:visible}
 
 /* HUD */
-.hud{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) clamp(16px,4vw,48px) 12px;pointer-events:none;background:linear-gradient(180deg,rgba(8,36,31,.97) 0,rgba(8,36,31,.93) 70%,rgba(8,36,31,.0) 100%);padding-bottom:18px}
+.hud{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) clamp(16px,4vw,48px) 12px;pointer-events:none;background:linear-gradient(180deg,rgba(8,36,31,.985) 0,rgba(8,36,31,.96) 55%,rgba(8,36,31,.72) 84%,rgba(8,36,31,0) 100%);padding-bottom:30px}
 .logo{font-family:var(--disp);font-size:1.5rem;color:var(--gold2);pointer-events:auto}
 .hud-step{font-family:var(--lat);font-size:1.05rem;color:var(--cream);direction:ltr}
 .hud-step b{color:var(--gold2);font-weight:600}
